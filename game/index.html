@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAKE ECHO CIRCUIT — brake early, the corner pays you back</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0e18; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+  #wrap { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+  canvas { display: block; width: 100%; height: auto; background: #3f9e4d; }
+  #status {
+    position: absolute; left: -9999px; top: auto; width: 1px; height: 1px;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p id="status" aria-live="polite">BRAKE ECHO CIRCUIT — pick a car and press Space to race.</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
