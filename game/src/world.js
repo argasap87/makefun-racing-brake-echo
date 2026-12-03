@@ -269,11 +269,12 @@ function updateEcho(world, car, braking, dt) {
 export function tryFireEcho(world, car) {
   const { dist } = nextCorner(world, car);
   if (car.echoCharge >= ECHO.minChargeToFire && dist <= ECHO.fireSlack + ECHO.apexSlack && dist >= -30) {
+    const firedCharge = car.echoCharge;
     car.echoBoost = ECHO.boostSeconds;
     car.echoBoosts++;
     car.boostFlash = 0.6;
     car.echoCharge = 0;
-    world.events.push({ type: 'echo-fired', atMs: world.timeMs, charge: 1 });
+    world.events.push({ type: 'echo-fired', atMs: world.timeMs, charge: +firedCharge.toFixed(3) });
     if (car.isPlayer) {
       world.flashText = 'ECHO!';
       world.flashUntil = world.timeMs + 900;
